@@ -1,8 +1,8 @@
 note cour:
 
-				le tri force:
+			le tri force:
 		Reseau <-> Routeur <-> ip 
-liasons de donnees <-> switch <-> MAC(addr)
+        liasons de donnees <-> switch <-> MAC(addr)
 
 osi = open system interconnection
 
