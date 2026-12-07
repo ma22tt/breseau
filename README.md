@@ -1,42 +1,19 @@
-# Bases des réseaux — Notes de cours (Ch.1 → Ch.4)
+# Bases des réseaux — Notes de cours (Ch.1 → Ch.4, jusqu'au duplex)
 
 ITSCM · 1er CYB · d'après le syllabus de M. Fenidek
 
-Légende des repères dans les notes :
-
-- `[AUJOURD'HUI]` = encore utilisé de nos jours
-- `[HISTORIQUE]`  = plus utilisé (ou presque), mais au programme de l'examen
-- `[PIÈGE]`       = erreur fréquente / ce qui était faux dans mes notes
-- `⭐`              = question annoncée comme importante pour l'examen
-
-Les schémas du cours (slides du syllabus) sont dans le dossier `img/`, placés à côté de chaque notion.
-Les images sont dans le dossier `img/` : il doit rester à côté de ce README.
-
 ---
 
-## 0. Ce qui a été corrigé dans mes notes
+## ⚠️ QUESTIONS POTENTIELLES À L'EXAMEN
 
-| Dans mes notes | Version correcte (selon le cours) |
-|---|---|
-| Manchester : 0 = haut→bas, 1 = bas→haut | ✔ **C'était juste** : c'est la convention **IEEE 802.3**, celle que le prof a donnée en cours. ⚠ Le slide p.22 du syllabus dessine l'inverse : ne pas s'y fier. |
-| Ethernet = couche physique | Ethernet = couches **1 ET 2** (câble + signal, mais aussi trame et adresse MAC). Pareil pour le Wi‑Fi (802.11). |
-| TCP = transfer control protocol | TCP = **Transmission** Control Protocol |
-| « WLAN : fibre, cuivre, onde » | C'était le **WAN**. WLAN = *Wireless* LAN (réseau local sans fil). |
-| CSMA/CD : « on parle puis on vérifie » | CSMA/CD **écoute aussi avant de parler** (Carrier Sense). La détection de collision se fait **pendant** l'émission. |
-| Half et full duplex ont tous les deux un risque de collision | Seul le **half duplex** (hub) a des collisions. En **full duplex** (switch), émission et réception sont sur des fils séparés : **zéro collision**. |
-| Broadband : « 3 PC qui se partagent 1/3 du câble » | Bonne idée, mais le cours dit : le broadband **découpe une large bande de fréquences en canaux**, chacun avec sa propre **porteuse**. C'est du multiplexage en fréquence (FDM). |
-
-## ⭐ QUESTIONS POTENTIELLES À L'EXAMEN
-
-⭐ = annoncé comme important (notes de cours + ce que le prof a dit). Les autres = probables d'après le syllabus.
-Essaie de répondre de tête, puis ouvre le corrigé.
+⚠️ = précisé dans le cours. Essaie de répondre de tête, puis ouvre le corrigé.
 
 ### Chapitre 1
 
-1. ⭐ C'est quoi un **LAN** ? un **WAN** ? Donne un exemple de chaque. *(→ 1.2)*
-2. ⭐ Différence entre **intranet**, **extranet** et **Internet** ? Remplis le tableau « En bref » (LAN / WAN / privé / public). *(→ 1.3)*
-3. ⭐ **Classer des exemples** : on te donne une situation, tu dis LAN/MAN/WAN/PAN et intranet/extranet/Internet. *(→ 1.5, exercices)*
-4. ⭐ C'est quoi un **VPN** ? À quoi ça sert ? *(→ 1.3 et 1.5)*
+1. ⚠️ C'est quoi un **LAN** ? un **WAN** ? Donne un exemple de chaque. *(→ 1.2)*
+2. ⚠️ Différence entre **intranet**, **extranet** et **Internet** ? Remplis le tableau « En bref » (LAN / WAN / privé / public). *(→ 1.3)*
+3. ⚠️ **Classer des exemples** : on te donne une situation, tu dis LAN/MAN/WAN/PAN et intranet/extranet/Internet. *(→ 1.5, exercices)*
+4. ⚠️ C'est quoi un **VPN** ? À quoi ça sert ? *(→ 1.3 et 1.5)*
 5. Deux avantages et deux inconvénients d'un réseau. *(→ 1.1)*
 
 <details><summary>Corrigé Ch.1</summary>
@@ -73,9 +50,9 @@ Essaie de répondre de tête, puis ouvre le corrigé.
 
 ### Chapitre 3
 
-13. ⭐ C'est quoi un **signal analogique** et un **signal numérique** ? Quelle **différence** entre les deux ? *(→ 3.3, 3.6)*
-14. ⭐ C'est quoi le **multiplexage** ? Différence **TDM / FDM** ? *(→ 3.11)*
-15. ⭐ **Manchester** : principe, pourquoi on l'utilise, et coder une suite de bits. *(→ 3.7)*
+13. ⚠️ C'est quoi un **signal analogique** et un **signal numérique** ? Quelle **différence** entre les deux ? *(→ 3.3, 3.6)*
+14. ⚠️ C'est quoi le **multiplexage** ? Différence **TDM / FDM** ? *(→ 3.11)*
+15. ⚠️ **Manchester** : principe, pourquoi on l'utilise, et coder une suite de bits. *(→ 3.7)*
 16. Différence **baseband / broadband** ? *(→ 3.5)*
 17. Calcul de débit : exercice de la voix humaine. *(→ 3.10)*
 18. C'est quoi un **modem** ? *(→ 3.9)*
@@ -98,9 +75,6 @@ Essaie de répondre de tête, puis ouvre le corrigé.
 21. Topologie **physique** vs **logique** ? *(→ 4.3)*
 22. **CSMA/CA vs CSMA/CD** ? Et le **jeton**, le **TDMA** ? *(→ 4.5)*
 23. **Simplex / half / full duplex** + pourquoi plus de collisions avec un switch ? *(→ 4.6)*
-24. Câble **droit ou croisé** ? *(→ 4.7)*
-25. **UTP / FTP / STP** ? **Multimode / monomode** ? *(→ 4.7)*
-26. Décoder **10Base‑T** / **10Base2**. *(→ 4.8)*
 
 <details><summary>Corrigé Ch.4</summary>
 
@@ -109,9 +83,6 @@ Essaie de répondre de tête, puis ouvre le corrigé.
 21. Physique = forme réelle du câblage (le QUOI). Logique = comment circulent les données (le COMMENT). Ex. hub : physiquement étoile, logiquement bus.
 22. CSMA/CA (Wi‑Fi) : écouter, puis réserver avec RTS/CTS, ACK à la fin → **éviter** les collisions. CSMA/CD (Ethernet historique) : écouter, émettre, **détecter** la collision, attendre un temps aléatoire, réessayer. Jeton : seul celui qui a le jeton parle (Token Ring). TDMA : chacun son créneau de temps (GSM).
 23. Simplex = un sens (radio). Half = les deux sens mais pas en même temps (talkie-walkie, hub). Full = les deux en même temps (switch). Switch : chaque port = un domaine de collision + fils d'émission et de réception séparés → zéro collision.
-24. Même type d'appareil (PC–PC, switch–switch) → croisé ; types différents (PC–switch) → droit. Aujourd'hui Auto MDI‑X : câble droit partout.
-25. UTP sans blindage, FTP feuille autour des paires, STP fils blindés (industriel). Multimode = LED, courtes distances ; monomode = laser, longues distances.
-26. 10 = 10 Mbit/s · Base = baseband · T = paire torsadée (100 m) ; 2 = coaxial fin, ~200 m.
 
 </details>
 
@@ -218,7 +189,7 @@ But : partager des **informations** (fichiers, messages) et des **ressources** (
 2. 8 000 ÷ 100 = **80 s**
 3. Vérif : 100 Mbit/s ÷ 8 = 12,5 Mo/s → 1 000 ÷ 12,5 = 80 s ✔
 
-## 1.5 ⭐ FOCUS EXAMEN — savoir classer un exemple
+## 1.5 ⚠️ FOCUS EXAMEN — savoir classer un exemple
 
 Le prof l'a annoncé : **LAN / WAN**, **intranet / extranet / Internet**, **VPN**, et surtout **savoir dire de quel type est un exemple donné**.
 
@@ -344,7 +315,7 @@ OSI = **Open Systems Interconnection**.
    1 Physique     <->  HUB / câble    <->  BITS (signal)
 ```
 
-Protocoles et leur couche (mes notes, corrigées) :
+Protocoles et leur couche :
 
 | Protocole | Couche | Remarque |
 |---|---|---|
@@ -650,7 +621,7 @@ En AM, la bande occupée vaut **B = 2 × Fmax** (Fmax = plus haute fréquence à
    [canal1][canal2][canal3][canal4]   → des FILTRES séparent les canaux à l'arrivée
 ```
 
-- **Baseband** = le signal utilise toute la capacité pour une seule communication. `[AUJOURD'HUI]` **les LAN Ethernet** (le « Base » de 10Base‑T, voir ch.4).
+- **Baseband** = le signal utilise toute la capacité pour une seule communication. `[AUJOURD'HUI]` **les LAN Ethernet** (le « Base » de 10Base‑T, suite du ch.4).
 - **Broadband** = plusieurs communications en parallèle sur des fréquences différentes. Plus la bande est large, plus il y a de canaux. `[AUJOURD'HUI]` TV par câble (VOO, Telenet), ADSL, Wi‑Fi.
 
 **Schémas du cours :**
@@ -698,7 +669,7 @@ Le **codage** transforme les bits en un signal adapté au support. L'appareil qu
  -A      |     |     |_____|     |     |
 ```
 
-**Manchester (biphase)** ⭐ — convention **IEEE 802.3** (celle du prof) :
+**Manchester (biphase)** ⚠️ — convention **IEEE 802.3** (celle du prof) :
 - **0 = +A puis −A** → transition **descendante** au milieu du bit (haut → bas) ↓
 - **1 = −A puis +A** → transition **montante** au milieu du bit (bas → haut) ↑
 
@@ -1077,7 +1048,7 @@ Exemple : `0x1C` = 1 × 16 + 12 = **28** = `0001 1100`. `0xFF` = 255 = `1111 111
 
 Plusieurs stations veulent émettre en même temps → il faut des règles pour éviter les **collisions**.
 
-### TDMA (Time Division Multiple Access) — oublié dans mes notes
+### TDMA (Time Division Multiple Access)
 
 - Le temps est découpé en **tranches (time slots)** ; chaque station émet pendant la sienne, puis attend son tour.
 - ✔ Aucune collision · ✘ temps perdu si une station n'a rien à envoyer (son slot reste vide)
@@ -1119,7 +1090,7 @@ Dans l'air, on ne peut pas surveiller le support aussi bien qu'un câble → on 
 2. L'AP répond **CTS** (Clear To Send). Toutes les stations voisines l'entendent et se taisent → plus de collision possible.
 3. Fin de l'échange : l'AP envoie un **ACK** → le canal est de nouveau libre.
 
-**Le problème du nœud caché** (à développer dans mes notes) :
+**Le problème du nœud caché** :
 
 ```
    [PC A] )))))))  [ AP ]  ((((((( [PC B]
@@ -1176,219 +1147,13 @@ Dans l'air, on ne peut pas surveiller le support aussi bien qu'un câble → on 
 - **Switch** = chaque port est son propre **domaine de collision**, avec un seul PC par port. En **full duplex**, les fils d'envoi et de réception sont **séparés** → **élimination totale des collisions** (chapitre 7).
 - `[AUJOURD'HUI]` tout est full duplex (switchs). Le Wi‑Fi reste un support partagé (half duplex dans l'air → CSMA/CA).
 
-## 4.7 Supports de communication et débit
-
-### Câble coaxial
-
-```
- ┌── A : gaine isolante (protection)
- │ ┌── B : tresse conductrice (blindage contre les interférences)
- │ │ ┌── C : isolant plastique
- │ │ │ ┌── D : conducteur central
- ▼ ▼ ▼ ▼
- ((( ● )))
-```
-
-- `[HISTORIQUE]` en LAN : Thicknet, Thinnet. `[AUJOURD'HUI]` **télédistribution** (câble TV / Internet de VOO, Telenet).
-
-**Schémas du cours :**
-
-![Cours ch.4 p.33 — Câble coaxial](img/c4-33.jpg)
-
-### Paire torsadée (twisted pair)
-
-- 2 ou 4 paires de fils **torsadés** → moins d'interférences, débit plus élevé.
-- ✔ Pas cher · ✘ **100 m max** entre 2 nœuds (sensible aux perturbations) · ✘ moins rapide que la fibre
-
-| Version | Blindage | Usage |
-|---|---|---|
-| **UTP** (Unshielded) | aucun | maison, bureau |
-| **FTP** (Foiled) | feuille autour des paires | amélioré |
-| **STP** (Shielded) | fils blindés | milieu industriel (moteurs, interférences) |
-
-| Catégorie | Débit max | Fréquence max | Utilisation |
-|---|---|---|---|
-| 1 | — | — | téléphonie (pas de données) |
-| 2 | 4 Mbps | — | Token Ring 4 Mbps |
-| 3 | 10 Mbps | 16 MHz | Ethernet 10Base‑T |
-| 4 | 16 Mbps | 20 MHz | Token Ring 16 Mbps |
-| 5 | 100 Mbps | 100 MHz | Fast Ethernet 100Base‑TX |
-| **5e** | 1 Gbps | 100 MHz | Gigabit Ethernet (1000Base‑T) |
-| **6** | 1 Gbps | 250 MHz | Gigabit sur plus longue distance |
-| **6a** | 10 Gbps | 500 MHz | 10 Gigabit (10GBase‑T) |
-| 7 | 10 Gbps | 600 MHz | 10 Gigabit plus longue distance (blindé, connecteur GG45 / TERA / ARJ45) |
-
-`[AUJOURD'HUI]` en pratique : Cat 5e ou Cat 6 à la maison, Cat 6a en entreprise.
-Cat 6 = un **séparateur** isole les paires → moins de **diaphonie** (interférence d'une paire sur l'autre).
-
-**Schémas du cours :**
-
-![Cours ch.4 p.34 — Paire torsadée](img/c4-34.jpg)
-
-![Cours ch.4 p.35 — UTP / FTP / STP](img/c4-35.jpg)
-
-![Cours ch.4 p.36 — Catégories de câbles](img/c4-36.jpg)
-
-![Cours ch.4 p.63 — Diaphonie, Cat 5e → Cat 8](img/c4-63.jpg)
-
-Connecteurs : **RJ11** (2 paires max, téléphone) · **RJ45** (4 paires, réseau).
-
-**Schémas du cours :**
-
-![Cours ch.4 p.37 — Connecteurs RJ11 / RJ45](img/c4-37.jpg)
-
-### Câble droit / croisé
-
-```
- CÂBLE DROIT                 CÂBLE CROISÉ (on croise 1↔3 et 2↔6)
- 1 ────────── 1              1 ──╲  ╱── 1
- 2 ────────── 2              2 ───╲╱─── 2
- 3 ────────── 3              3 ───╱╲─── 3
- 6 ────────── 6              6 ──╱  ╲── 6
- PC ↔ switch                 PC ↔ PC, switch ↔ switch
- (couches différentes)       (même couche)
-```
-
-- Règle Cisco : **même couche** des deux côtés (routeur–routeur, switch–switch, PC–PC) → **croisé** ; **couches différentes** (PC–switch, routeur–switch) → **droit**.
-- Pourquoi ? Deux PC reliés en droit émettent tous les deux sur le fil TX et personne n'écoute sur RX → collision.
-- **Auto MDI‑X** : les équipements modernes détectent le type de câble et croisent eux-mêmes → `[AUJOURD'HUI]` le câble croisé est **obsolète**, on utilise des câbles droits partout.
-- **PoE** (Power over Ethernet) : alimenter un appareil par le câble réseau. `[AUJOURD'HUI]` caméras IP, téléphones IP, points d'accès Wi‑Fi (ex. UniFi).
-
-**Schémas du cours :**
-
-![Cours ch.4 p.40 — Câble droit / croisé](img/c4-40.jpg)
-
-![Cours ch.4 p.41 — PC ↔ PC](img/c4-41.jpg)
-
-![Cours ch.4 p.42 — Switch ↔ PC](img/c4-42.jpg)
-
-![Cours ch.4 p.43 — Règle droit / croisé](img/c4-43.jpg)
-
-![Cours ch.4 p.44 — Auto MDI-X](img/c4-44.jpg)
-
-### Fibre optique
-
-| | Multimode | Monomode |
-|---|---|---|
-| Source | diode **LED** (plusieurs rayons) | **laser** (un seul rayon) |
-| Distance | plus courte (bâtiment, campus) | très longue (km, WAN) |
-
-- ✔ Très grande bande passante (backbones) · ✔ **insensible aux parasites** (on peut la tirer le long de lignes haute tension) · ✔ très longues distances · ✔ n'émet pas d'ondes captables → **sécurité maximale** · ✔ plus légère que le cuivre
-- ✘ Installation délicate (connecteurs) · ✘ coût élevé jusqu'au domicile (**FTTH**, Fiber To The Home)
-- Routage optique : le signal est **Réamplifié, Remodelé, Resynchronisé (3R)**. Réseau **opaque** (conversion optique–électrique–optique) ou **transparent** (sans conversion).
-- `[AUJOURD'HUI]` backbones, datacenters, et de plus en plus la fibre jusqu'à la maison.
-
-**Schémas du cours :**
-
-![Cours ch.4 p.45 — Fibre optique](img/c4-45.jpg)
-
-![Cours ch.4 p.47 — Avantages / inconvénients de la fibre](img/c4-47.jpg)
-
-![Cours ch.4 p.48 — Routage optique (3R)](img/c4-48.jpg)
-
-### CPL / PLC (courant porteur en ligne)
-
-- Les données passent par le **circuit électrique** de la maison (même transformateur). Bande 4–21 MHz → pas d'interférence avec le 50 Hz du secteur.
-- Débit jusqu'au Gbps selon la qualité du câblage, **200 m max**, perturbé par les alimentations à découpage (PC, TV, halogènes, néons).
-- ✔ Ajout rapide (une prise suffit), utile si les murs bloquent le Wi‑Fi, données qui ne sortent pas du bâtiment · ✘ un adaptateur par machine · ✘ qualité dépendante du réseau électrique
-- `[AUJOURD'HUI]` adaptateurs CPL (devolo, TP-Link) pour amener Internet dans une pièce loin de la box.
-
-**Schémas du cours :**
-
-![Cours ch.4 p.49 — CPL](img/c4-49.jpg)
-
-![Cours ch.4 p.50 — CPL (schéma)](img/c4-50.jpg)
-
-### Ondes électromagnétiques (wireless)
-
-- L'**air** est un support (topologie maillée). Une onde se propage à la vitesse de la lumière mais s'atténue.
-- La portée dépend de la puissance : WLAN à **100 mW → ~100 m sans obstacle**.
-
-**Schémas du cours :**
-
-![Cours ch.4 p.52 — Ondes électromagnétiques](img/c4-52.jpg)
-
-## 4.8 Les normes IEEE 802
-
-| Norme | Architecture | Topologie | Méthode d'accès | Aujourd'hui |
-|---|---|---|---|---|
-| **802.3** | Ethernet | bus ou étoile | CSMA/CD | **oui, dominant** |
-| **802.5** | Token Ring | anneau ou étoile en anneau | jeton | non |
-| **802.11** | WLAN (Wi‑Fi) | air (2,4 / 5 GHz) | CSMA/CA | **oui** |
-
-**Schémas du cours :**
-
-![Cours ch.4 p.54 — Normes IEEE 802](img/c4-54.jpg)
-
-![Cours ch.4 p.55 — Évolution de 802.3](img/c4-55.jpg)
-
-### Lire un nom Ethernet : `10Base-T`
-
-```
-   10    Base    -T
-   │      │       └── support : T = paire torsadée, F = fibre, 5 = ~500 m, 2 = ~200 m (coax)
-   │      └────────── BASEband (cf. 3.5 : un seul signal occupe le support)
-   └───────────────── débit en Mbit/s
-```
-
-| Version | Débit | Support | Distance |
-|---|---|---|---|
-| 10Base5 (Thicknet) | 10 Mbps | gros coaxial + transceiver « vampire » (DB‑15) | 500 m |
-| 10Base2 (Thinnet) | 10 Mbps | coaxial fin + connecteurs **BNC** | ~200 m |
-| 10Base‑T | 10 Mbps | cuivre | 100 m |
-| 100Base‑TX (Fast Ethernet, 802.3u) | 100 Mbps | cuivre | 100 m |
-| 1000Base‑T (Gigabit, 802.3ab) | 1 Gbps | cuivre | 100 m |
-| 1000Base‑SX / LX (802.3z) | 1 Gbps | fibre multimode / monomode | ~1 km / ~5 km |
-| 10GBase‑T / SX / LX / EX (802.3ae) | 10 Gbps | cuivre / multi / mono / mono | 100 m → 50 km |
-
-`[HISTORIQUE]` 10Base5 et 10Base2. `[AUJOURD'HUI]` 1000Base‑T (ton PC), 10G en entreprise et datacenter.
-
-**Schémas du cours :**
-
-![Cours ch.4 p.56 — Thicknet 10Base5](img/c4-56.jpg)
-
-![Cours ch.4 p.57 — Thinnet 10Base2](img/c4-57.jpg)
-
-![Cours ch.4 p.59 — Débit et distance par version](img/c4-59.jpg)
-
-### Token Ring et FDDI
-
-- Token Ring : anneau ou étoile en anneau + jeton, 4 ou 16 Mbps.
-- **FDDI** : fibre, 100 Mbps, **double anneau** (jetons en sens inverse) pour la redondance, coûteux → backbones.
-- ✔ Pas de collision, bande passante pleinement utilisée sous forte charge · ✘ attente du jeton sous faible charge.
-
-**Schémas du cours :**
-
-![Cours ch.4 p.60 — Token Ring / FDDI](img/c4-60.jpg)
-
-### Wi‑Fi (802.11)
-
-| Norme | Débit max | Bande |
-|---|---|---|
-| 802.11a | 54 Mbps | 5 GHz |
-| 802.11b | 11 Mbps | 2,4 GHz |
-| 802.11g | 54 Mbps | 2,4 GHz |
-| 802.11n | 300 / 540 Mbps | 2,4 et 5 GHz |
-| 802.11ac | 1 000 Mbps | 5 GHz |
-
-`[AUJOURD'HUI]` on est passé à 802.11ax (Wi‑Fi 6/6E) et 802.11be (Wi‑Fi 7), hors syllabus.
-
-**Schémas du cours :**
-
-![Cours ch.4 p.62 — Normes Wi-Fi 802.11](img/c4-62.jpg)
-
-## 4.9 Coquilles du syllabus (ch.3–4)
-
-| Le syllabus dit | Correct |
-|---|---|
-| 802.11n : « 2,5 GHz et 5 GHz » | **2,4 GHz** et 5 GHz |
-| 802.3 : « Powerline (802.3af) » | 802.3af = **PoE** (alimentation par câble réseau), pas le CPL |
-
-## 4.10 Questions d'examen probables (Ch.4)
+## 4.7 Questions d'examen probables (Ch.4, jusqu'ici)
 
 1. **Dessiner et comparer les topologies** (bus, anneau, étoile, maillée) avec 1 avantage + 1 inconvénient chacune.
 2. **Combien de câbles pour un full mesh de n machines ?** n × (n − 1) / 2.
 3. **CSMA/CA vs CSMA/CD** : CA = éviter (Wi‑Fi, RTS/CTS/ACK), CD = détecter puis réessayer après un temps aléatoire (Ethernet historique).
-4. **Câble droit ou croisé ?** Même couche → croisé ; couches différentes → droit (aujourd'hui Auto MDI‑X).
-5. **Pourquoi plus de collisions avec un switch ?** Chaque port = un domaine de collision + full duplex (fils séparés).
-6. **Décoder un nom 1000Base‑T / 10Base2.**
+4. **Pourquoi plus de collisions avec un switch ?** Chaque port = un domaine de collision + full duplex (fils séparés).
+
+---
+
+*Suite du chapitre 4 (supports, câbles, fibre, normes IEEE 802) : à compléter.*
