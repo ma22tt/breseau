@@ -4,18 +4,6 @@ ITSCM · 1er CYB · d'après le syllabus de M. Fenidek
 
 ---
 
-## 0. Ce qui a été corrigé dans mes notes
-
-| Dans mes notes | Version correcte (selon le cours) |
-|---|---|
-| Manchester : 0 = haut→bas, 1 = bas→haut | ✔ **C'était juste** : c'est la convention **IEEE 802.3**, celle que le prof a donnée en cours. ⚠ Le slide p.22 du syllabus dessine l'inverse : ne pas s'y fier. |
-| Ethernet = couche physique | Ethernet = couches **1 ET 2** (câble + signal, mais aussi trame et adresse MAC). Pareil pour le Wi‑Fi (802.11). |
-| TCP = transfer control protocol | TCP = **Transmission** Control Protocol |
-| « WLAN : fibre, cuivre, onde » | C'était le **WAN**. WLAN = *Wireless* LAN (réseau local sans fil). |
-| CSMA/CD : « on parle puis on vérifie » | CSMA/CD **écoute aussi avant de parler** (Carrier Sense). La détection de collision se fait **pendant** l'émission. |
-| Half et full duplex ont tous les deux un risque de collision | Seul le **half duplex** (hub) a des collisions. En **full duplex** (switch), émission et réception sont sur des fils séparés : **zéro collision**. |
-| Broadband : « 3 PC qui se partagent 1/3 du câble » | Bonne idée, mais le cours dit : le broadband **découpe une large bande de fréquences en canaux**, chacun avec sa propre **porteuse**. C'est du multiplexage en fréquence (FDM). |
-
 ## ⚠️ QUESTIONS POTENTIELLES À L'EXAMEN
 
 ⚠️ = précisé dans le cours. Essaie de répondre de tête, puis ouvre le corrigé.
@@ -327,7 +315,7 @@ OSI = **Open Systems Interconnection**.
    1 Physique     <->  HUB / câble    <->  BITS (signal)
 ```
 
-Protocoles et leur couche (mes notes, corrigées) :
+Protocoles et leur couche :
 
 | Protocole | Couche | Remarque |
 |---|---|---|
@@ -1060,7 +1048,7 @@ Exemple : `0x1C` = 1 × 16 + 12 = **28** = `0001 1100`. `0xFF` = 255 = `1111 111
 
 Plusieurs stations veulent émettre en même temps → il faut des règles pour éviter les **collisions**.
 
-### TDMA (Time Division Multiple Access) — oublié dans mes notes
+### TDMA (Time Division Multiple Access)
 
 - Le temps est découpé en **tranches (time slots)** ; chaque station émet pendant la sienne, puis attend son tour.
 - ✔ Aucune collision · ✘ temps perdu si une station n'a rien à envoyer (son slot reste vide)
@@ -1102,7 +1090,7 @@ Dans l'air, on ne peut pas surveiller le support aussi bien qu'un câble → on 
 2. L'AP répond **CTS** (Clear To Send). Toutes les stations voisines l'entendent et se taisent → plus de collision possible.
 3. Fin de l'échange : l'AP envoie un **ACK** → le canal est de nouveau libre.
 
-**Le problème du nœud caché** (à développer dans mes notes) :
+**Le problème du nœud caché** :
 
 ```
    [PC A] )))))))  [ AP ]  ((((((( [PC B]
