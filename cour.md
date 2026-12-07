@@ -86,3 +86,49 @@ fdm(frequency division multiplexing) divise la frequence , on prend toute la ban
 QUESTION potentiel : c est quoi un signal analogique numerique et leur difference(entre elle) , le multiplexage, et le manchester united
 
 
+
+
+PARTIE 4 ARCHITECTURE RESEAU
+
+binaire b2
+hex b16
+
+les adresse mac sont en base 16 ( 0 -> 9 et A,B,C,D,E,F)
+
+    LES TOPOLOGIE DES RESEAUX
+
+topologie BUS, toute les machine relie sur un seul cable, dont les 2 extremite doivent etre bouche par un terminateur (bouchon) qui sert q empecher la reflexion du signal ( noed defectueux = paralyse pas le reseau, topologie fragile si le cable a une anomalie toute les stations seront affecte, risque de colision eleve c est a dire, les signeaux vont rentrer en colision et cree une resultante qui fera echouer la communication le seul aventage c est que c est simple et pas cher
+le bouchon sert a empecher le revert et donc des interferance
+
+tipologie en ANNEAU qui supprime les bouchon et qui forme un anneau une boucle , si un endroit pete sur le cable on peut aller dans l autre sens ect
+
+ces deux techno etait bien avant mais de nos jours on a plus switch vers une type en ETOILE, la on ajoute un equipement centrale comme un switch par exemple, c est pratique pour retirer une station sans impacter le reseau, c est chacun son dos avec un equipement central qui gere le trafique, donc un gros aventage en soit, on centralise le trafique qui permet de rajouter une solution de control(monitoring) mais donc plus cher aussi, ca met aussi une pression sur l equipement central si il tombe le reseau tombe
+
+topologie en ETOILE ETENDUE contrairement a l etoile ou on est bride par le nombre de port par exemple avec un switch et bien la on aura un systeme en hierarchie par exemple un coeur switch coeur qui peut avoir des switch enfant ect ect  avec ensuite des acces au appareil 
+
+
+maintenant cote WAN
+
+topologie MAILLE (MESH), on relie les ordi entre avec minimum une connection, full mesh debilement solide relier tous entre eux pas utile mais solide, avantage donc solide le mesh peu de risque de panne , incovenient chiant a mettre en place + y a d element connecter + c est complique
+
+
+topologie HYBRIDE (echelle d internet) , un regroupement de plusieur techno physique.
+
+    METHODE DE COMMUNICATION
+
+methode Du JETON(token), en gros y a un baton de la parole qui circule et quand elle l a elle transmet l info, ca permet d eviter les collision , pemet de s assurer que il y ai que un seul parlant sur le reseau mais bon c est lent
+
+
+CSMA/CA c est une facon qui impose au machine une regle qui est le ecoute avant de parler , c est un systeme qui te dit verifie que personne ne parle sur le reseau avant de parler elle verifie que le champ est libre pour delivrer son messsage elle ecoute cependant il ce peut que y ai un probleme de noeud cache( a developer.. )
+
+CSMA/CD (collision detect) lorsque que une station veut emettre elle emet puis verifie que l equipement centrale a bien recu, l idee c est d abord on parle et puis on verifie , si le signal a ete modifier on detruit le message et puis...., c est effiace dans un reseau peu utulise mais inconvenient pas de mechanisme de priorite possible
+
+
+
+FULL DUPLEX
+
+half duplex c est si un pc communique vers le hub le hub ne peut pas communiquer vers le pc et le full duplex c est la possibilite d avoir des communiquation par le switch dans les 2 sens simultanement les deux on leur propre risque de collision ( a developer)
+
+
+pour claude donne des exemple d apprareil ect pour illustrer les notions aussi dit ce qui est encore utuliser de nos jours ect:wq
+
