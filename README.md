@@ -132,7 +132,7 @@ But : partager des **informations** (fichiers, messages) et des **ressources** (
 
 - Le **WAN est un service acheté à un opérateur** : téléphonie fixe (PSTN), TV + Internet en xDSL (cuivre) ou fibre, Internet mobile (4G/5G).
 - **LAN ≠ WAN en débit** : dans ton LAN tu choisis ton matériel (100 Mbit/s → 10 Gbit/s) ; vers le WAN tu es limité par ton abonnement (~100 Mbit/s cuivre, ~1 Gbit/s fibre).
-- `[PIÈGE]` Le cours dit « WAN, communément appelé Internet ». Internet est **le plus grand** WAN, mais tout WAN n'est pas Internet (ex. réseau privé reliant les agences d'une banque).
+- Internet est **le plus grand** WAN, d'où l'expression « WAN = Internet ». Un WAN peut aussi être **privé** (ex. le réseau qui relie les agences d'une banque).
 - `[AUJOURD'HUI]` le cuivre (PSTN, xDSL) est progressivement remplacé par la fibre.
 
 **Schémas du cours :**
@@ -170,7 +170,7 @@ But : partager des **informations** (fichiers, messages) et des **ressources** (
 - **Intranet** : réseau privé interne qui fonctionne comme Internet, réservé aux employés.
 - **Extranet** : l'intranet ouvert à des **partenaires choisis** (fournisseurs, clients, télétravailleurs), jamais au public. Accès sécurisé par mot de passe, via Internet, en VPN.
 - **VPN** : tunnel **chiffré** à travers Internet. Relie des sites ou des personnes comme s'ils étaient sur le même réseau privé. Alternative bon marché à la ligne dédiée louée.
-- `[PIÈGE]` Vocabulaire : on dit **chiffrer / chiffrement**, pas « crypter » (le syllabus écrit « cryptées »). *Déchiffrer* = avec la clé ; *décrypter* = casser sans la clé.
+- Vocabulaire : on parle de données **chiffrées** ou **cryptées** (les deux s'emploient). *Déchiffrer* = avec la clé ; *décrypter* = retrouver le message sans la clé.
 - `[AUJOURD'HUI]` VPN d'entreprise (WireGuard, OpenVPN, IPsec), VPN grand public (NordVPN, Proton VPN…).
 
 **Schémas du cours :**
@@ -407,7 +407,7 @@ User-Agent: Mozilla/5.0
 | 301 / 302 | redirection définitive / temporaire |
 | 400 Bad Request | requête mal formée |
 | 404 Not Found | introuvable |
-| 503 **Service Unavailable** | serveur surchargé (`[PIÈGE]` le syllabus écrit « 503 Not Found ») |
+| 503 **Service Unavailable** | serveur indisponible / surchargé |
 
 - **FTP** : 2 connexions TCP (21 = contrôle, 20 = données). Mot de passe **en clair**. **SFTP** = via SSH (port 22), chiffré.
 - **SMTP** (25) **pousse** le mail entre serveurs ; HTTP **tire**.
@@ -669,13 +669,20 @@ Le **codage** transforme les bits en un signal adapté au support. L'appareil qu
  -A      |     |     |_____|     |     |
 ```
 
-**Manchester (biphase)** ⚠️ — convention **IEEE 802.3** (celle du prof) :
+**Manchester (biphase)** ⚠️ — en convention **IEEE 802.3** (celle du prof) :
 - **0 = +A puis −A** → transition **descendante** au milieu du bit (haut → bas) ↓
 - **1 = −A puis +A** → transition **montante** au milieu du bit (bas → haut) ↑
 
 Moyen mnémotechnique : **« le 1 monte »** (1 ↑, 0 ↓).
 
-`[PIÈGE]` Le slide p.22 du syllabus dessine l'inverse (0 = montant : c'est la convention dite « G.E. Thomas »). Le prof a dit IEEE → on retient **0 ↓, 1 ↑**. Si un énoncé d'examen impose une convention, suivre l'énoncé.
+**Deux conventions existent, on a le choix** :
+
+| Convention | 0 | 1 |
+|---|---|---|
+| **IEEE 802.3** (celle utilisée par le prof et dans ces notes) | ↓ haut → bas | ↑ bas → haut |
+| **G.E. Thomas** (celle dessinée sur le slide p.22) | ↑ bas → haut | ↓ haut → bas |
+
+Les deux sont correctes : l'important est d'indiquer celle qu'on utilise, et de suivre l'énoncé s'il en impose une.
 
 **Exemple résolu** — coder `0110010` (la même suite que sur le slide, pour comparer) :
 
@@ -716,7 +723,7 @@ Pourquoi Manchester ? NRZ souffre sur les longues suites de 0 ou de 1 : **perte 
 
 ![Cours ch.3 p.21 — AMI](img/c3-21.jpg)
 
-![Cours ch.3 p.22 — Manchester (ATTENTION : ce slide dessine l'inverse de la convention IEEE donnée par le prof)](img/c3-22.jpg)
+![Cours ch.3 p.22 — Manchester (convention G.E. Thomas : 0 ↑, 1 ↓)](img/c3-22.jpg)
 
 ![Cours ch.3 p.23 — Pourquoi Manchester](img/c3-23.jpg)
 
