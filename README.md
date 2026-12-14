@@ -1,4 +1,4 @@
-# Bases des réseaux — Notes de cours (Ch.1 → Ch.4, jusqu'au duplex)
+# Bases des réseaux — Notes de cours (Ch.1 → Ch.4)
 
 ITSCM · 1er CYB · d'après le syllabus de M. Fenidek
 
@@ -55,7 +55,9 @@ ITSCM · 1er CYB · d'après le syllabus de M. Fenidek
 15. ⚠️ **Manchester** : principe, pourquoi on l'utilise, et coder une suite de bits. *(→ 3.7)*
 16. Différence **baseband / broadband** ? *(→ 3.5)*
 17. Calcul de débit : exercice de la voix humaine. *(→ 3.10)*
-18. C'est quoi un **modem** ? *(→ 3.9)*
+18. C'est quoi un **modem** ? *(→ 3.9 et 3.13)*
+19. Lire un signal sinusoïdal : type, période, fréquence, amplitude. *(→ 3.13)*
+20. Quelles sont les deux dégradations d'un signal ? *(→ 3.13)*
 
 <details><summary>Corrigé Ch.3</summary>
 
@@ -65,24 +67,45 @@ ITSCM · 1er CYB · d'après le syllabus de M. Fenidek
 16. Baseband = un seul signal occupe toute la bande (LAN Ethernet). Broadband = la bande est découpée en canaux avec chacun sa porteuse (TV câble, ADSL).
 17. 2 × 3,5 kHz → 8 kHz en pratique ; × 8 bits = 64 kbit/s ; × 2 (full duplex) = 128 kbit/s par appel.
 18. MOdulateur‑DEModulateur : convertit le numérique de l'ordinateur en signal analogique modulé pour une ligne analogique (téléphonique), et inversement. Couche 1.
+19. On lit T sur l'axe du temps (une oscillation complète), puis **f = 1/T**, et A = hauteur max depuis 0 (ex. T = 1,5 s → f ≈ 0,67 Hz ; A = 4 V).
+20. **Atténuation** (perte d'amplitude avec la distance et la fréquence) et **bruit** (interférences, ex. ondes GSM).
 
 </details>
 
 ### Chapitre 4
 
-19. Dessine et compare les topologies **bus, anneau, étoile, maillée** (1 avantage + 1 inconvénient). *(→ 4.4)*
-20. Combien de câbles pour un **full mesh** de n machines ? *(→ 4.4)*
-21. Topologie **physique** vs **logique** ? *(→ 4.3)*
-22. **CSMA/CA vs CSMA/CD** ? Et le **jeton**, le **TDMA** ? *(→ 4.5)*
-23. **Simplex / half / full duplex** + pourquoi plus de collisions avec un switch ? *(→ 4.6)*
+21. Dessine et compare les topologies **bus, anneau, étoile, maillée** (1 avantage + 1 inconvénient). *(→ 4.4)*
+22. Combien de câbles pour un **full mesh** de n machines ? *(→ 4.4)*
+23. Topologie **physique** vs **logique** ? *(→ 4.3)*
+24. ⚠️ **TDMA, jeton, CSMA/CA, CSMA/CD** : principe + **avantages et inconvénients** de chacun. *(→ 4.5)*
+25. **Simplex / half / full duplex** + pourquoi plus de collisions avec un switch ? *(→ 4.6)*
+26. Décris le **câble coaxial** (les 4 couches). *(→ 4.7)*
+27. **UTP / FTP / STP** : quelle différence ? *(→ 4.7)*
+28. Câble **droit ou croisé** ? Comment les reconnaître ? C'est quoi **Auto MDI‑X** ? *(→ 4.7)*
+29. ⚠️ **Fibre optique** : multimode vs monomode + **avantages et inconvénients**. *(→ 4.7)*
+30. ⚠️ **CPL** : principe + **avantages et inconvénients**. *(→ 4.7)*
+31. ⚠️ Décoder **100Base‑TX**. *(→ 4.8)*
+32. ⚠️ Quelle est la **distance théorique maximale** d'un **1000Base‑T(X)** ? *(→ 4.8)*
+33. ⚠️ **100Base‑LX** : fibre ou cuivre ? Et **1000Base‑SX** ? *(→ 4.8)*
 
 <details><summary>Corrigé Ch.4</summary>
 
-19. Bus : simple et pas cher / câble abîmé = tout tombe, collisions. Anneau : station en panne court-circuitée / câble coupé = panne. Étoile : facile d'ajouter une station, monitoring / équipement central = point unique de panne. Maillée : très robuste / complexe et chère.
-20. **n × (n − 1) / 2** (ex. 5 machines → 10 câbles).
-21. Physique = forme réelle du câblage (le QUOI). Logique = comment circulent les données (le COMMENT). Ex. hub : physiquement étoile, logiquement bus.
-22. CSMA/CA (Wi‑Fi) : écouter, puis réserver avec RTS/CTS, ACK à la fin → **éviter** les collisions. CSMA/CD (Ethernet historique) : écouter, émettre, **détecter** la collision, attendre un temps aléatoire, réessayer. Jeton : seul celui qui a le jeton parle (Token Ring). TDMA : chacun son créneau de temps (GSM).
-23. Simplex = un sens (radio). Half = les deux sens mais pas en même temps (talkie-walkie, hub). Full = les deux en même temps (switch). Switch : chaque port = un domaine de collision + fils d'émission et de réception séparés → zéro collision.
+21. Bus : simple et pas cher / câble abîmé = tout tombe, collisions. Anneau : station en panne court-circuitée / câble coupé = panne. Étoile : facile d'ajouter une station, monitoring / équipement central = point unique de panne. Maillée : très robuste / complexe et chère.
+22. **n × (n − 1) / 2** (ex. 5 machines → 10 câbles).
+23. Physique = forme réelle du câblage (le QUOI). Logique = comment circulent les données (le COMMENT). Ex. hub : physiquement étoile, logiquement bus.
+24. **TDMA** (GSM) : chacun son créneau de temps. ✔ aucune collision ✘ créneau perdu si la station n'a rien à dire.
+    **Jeton** (Token Ring) : seul celui qui a le jeton parle. ✔ pas de collision, erreurs détectées au retour du message, bon sous fort trafic ✘ lent dans un grand réseau peu chargé.
+    **CSMA/CA** (Wi‑Fi) : écouter puis réserver (RTS/CTS), ACK à la fin → **éviter** les collisions. ✔ risque de collision très réduit ✘ temps d'attente, trafic en plus.
+    **CSMA/CD** (Ethernet historique, hub) : écouter, émettre, **détecter** la collision, détruire, attendre un temps aléatoire, réessayer. ✔ efficace quand le réseau est peu utilisé ✘ lent sous fort trafic, pas de priorité.
+25. Simplex = un sens (radio). Half = les deux sens mais pas en même temps (talkie-walkie, hub). Full = les deux en même temps (switch). Switch : chaque port = un domaine de collision + fils d'émission et de réception séparés → zéro collision.
+26. Âme (fil de cuivre central) → isolant → blindage tressé métallique (contre les interférences) → gaine de protection.
+27. U = aucun blindage, F = une feuille d'aluminium autour des paires, S = blindage métallique + chaque paire blindée → protection croissante contre les interférences.
+28. Droit = même ordre des fils aux deux bouts (PC ↔ switch, couches différentes). Croisé = TX et RX inversés (PC ↔ PC, switch ↔ switch, même couche). Auto MDI‑X : les cartes réseau détectent et croisent elles-mêmes → câble droit partout, le croisé est obsolète.
+29. Multimode = LED, plusieurs faisceaux, distances plus courtes. Monomode = laser, un seul faisceau, très longues distances. ✔ bande passante énorme (backbones), insensible aux parasites, très longues distances, sécurité (n'émet rien de captable), légère. ✘ installation délicate (connecteurs), coût élevé jusqu'au domicile (FTTH).
+30. Les données passent par le circuit électrique (autres fréquences que le 50 Hz, donc pas d'interférence). ✔ ajout rapide avec une prise existante (réseaux temporaires, stands), mobilité, mieux que le Wi‑Fi si besoin de débit, obstacles ou sécurité (les données ne sortent pas du bâtiment), boîtiers chiffrés. ✘ un adaptateur par machine, qualité dépendante du réseau électrique.
+31. 100 = 100 Mbit/s · Base = baseband (un seul signal, pas de multiplexage fréquentiel) · T = paire torsadée (cuivre), X = détail de codage (pas à retenir).
+32. **100 m** (c'est du cuivre en paire torsadée : 100 m entre deux nœuds, quel que soit le débit). Pas 1 000 m !
+33. 100Base‑**LX** → **fibre** (L = *long wavelength*, monomode, longues distances). 1000Base‑**SX** → **fibre** multimode (S = *short wavelength*, courtes distances).
 
 </details>
 
@@ -884,6 +907,65 @@ FDM prévoit une **bande de garde** entre les canaux pour éviter les interfére
 3. **Coder en Manchester une suite de bits** (IEEE) : 0 = ↓ (haut→bas), 1 = ↑ (bas→haut), toujours une transition au milieu.
 4. **Calculer un débit** (exercice de la voix) : f_échant × nb bits (× 2 en full duplex).
 
+## 3.13 Exercices faits en classe
+
+### Ex.01 — Lire un signal
+
+1. **Type** : analogique **sinusoïdal** (forme continue, une seule sinusoïde).
+2. **Période** T = **1,5 s** : temps d'une oscillation complète (lu sur l'axe du temps).
+3. **Fréquence** f = 1 / T = 1 / 1,5 ≈ **0,67 Hz**.
+   (Si tu as plutôt lu T ≈ 1,33 s sur le graphe, alors f = 0,75 Hz : c'est la lecture de T qui décide.)
+4. **Amplitude** A = **4 V** (hauteur max depuis l'axe 0, pas de crête à crête).
+
+```
+  A ▲      ╭──╮
+ 4V │     ╱    ╲
+  0 ┼────╯──────╲──────╱──► t (s)
+    │            ╲    ╱
+-4V │             ╰──╯
+    │◄────── T = 1,5 s ─────►
+```
+
+### Ex.02 — Dégradations du signal
+
+Les deux dégradations vues au cours :
+- **Atténuation** : le signal perd de l'amplitude avec la **distance** (et la fréquence).
+- **Bruit** : des **interférences** extérieures se superposent au signal. Ex. les **ondes GSM** d'un téléphone posé près d'un câble.
+
+Un signal **numérique** reste lisible malgré ça tant qu'on distingue haut et bas : on retrouve la suite de bits **`10110010`**.
+
+Pour s'entraîner, la même suite dessinée en NRZ polaire et en Manchester (IEEE) :
+
+```
+ NRZ polaire (1 = +A, 0 = −A)
+ bits :      1       0       1       1       0       0       1       0
+ signal : ‾‾‾‾‾‾‾|_______|‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾|_______________|‾‾‾‾‾‾‾|_______
+
+ Manchester IEEE (1 = ↑, 0 = ↓)
+ bits :      1       0       1       1       0       0       1       0
+ signal : ___|‾‾‾‾‾‾‾|_______|‾‾‾|___|‾‾‾‾‾‾‾|___|‾‾‾|_______|‾‾‾‾‾‾‾|___
+ milieu :    ↑       ↓       ↑       ↑       ↓       ↓       ↑       ↓
+```
+
+### Ex.03 — Le modem
+
+**MODEM = MOdulateur / DEModulateur.**
+- Il convertit les **données binaires** de l'ordinateur en **signal modulé (analogique)**, pour passer sur une liaison analogique (ex. ligne téléphonique) : c'est la **modulation**.
+- Et inversement à l'arrivée (analogique → numérique) : c'est la **démodulation**.
+- Exemple d'aujourd'hui : le modem est intégré à ta box Internet.
+
+**Schémas du cours :**
+
+![Cours ch.3 p.4 — Sinusoïde : amplitude, période, fréquence](img/c3-04.jpg)
+
+![Cours ch.3 p.9 — Signal analogique parasité](img/c3-09.jpg)
+
+![Cours ch.3 p.10 — Illustration d'un bruit « pur »](img/c3-10.jpg)
+
+![Cours ch.3 p.19 — Atténuation](img/c3-19.jpg)
+
+![Cours ch.3 p.36 — Le modem](img/c3-36.jpg)
+
 ---
 
 # Chapitre 4 — Les architectures réseaux
@@ -1051,7 +1133,9 @@ Exemple : `0x1C` = 1 × 16 + 12 = **28** = `0001 1100`. `0xFF` = 255 = `1111 111
 | Maillée | très robuste | complexe, coûteuse | **oui, Internet, Wi‑Fi mesh** |
 | Hybride | adaptée à chaque partie | complexité | **oui, Internet** |
 
-## 4.5 Méthodes d'accès (qui a le droit de parler ?)
+## 4.5 Méthodes d'accès (qui a le droit de parler ?) ⚠️
+
+⚠️ **À étudier pour l'examen : les avantages et inconvénients de chaque méthode** (slides du cours ci-dessous).
 
 Plusieurs stations veulent émettre en même temps → il faut des règles pour éviter les **collisions**.
 
@@ -1064,6 +1148,8 @@ Plusieurs stations veulent émettre en même temps → il faut des règles pour 
 **Schémas du cours :**
 
 ![Cours ch.4 p.22 — TDMA](img/c4-22.jpg)
+
+![Cours ch.4 p.23 — TDMA : avantage / inconvénient](img/c4-23.jpg)
 
 ### Jeton (token)
 
@@ -1087,6 +1173,8 @@ Plusieurs stations veulent émettre en même temps → il faut des règles pour 
 
 ![Cours ch.4 p.24 — Méthode du jeton](img/c4-24.jpg)
 
+![Cours ch.4 p.26 — Jeton : avantages / inconvénient](img/c4-26.jpg)
+
 ### CSMA/CA (Collision Avoidance) — le Wi‑Fi
 
 Principe : **« Listen before talking »** — écouter avant de parler.
@@ -1108,7 +1196,7 @@ Dans l'air, on ne peut pas surveiller le support aussi bien qu'un câble → on 
    Solution : le CTS de l'AP est entendu par A ET par B → B sait que le canal est réservé.
 ```
 
-- ✔ Risque de collision très réduit · ✘ temps d'attente · ✘ trafic supplémentaire (RTS, CTS, ACK)
+- ✔ Risque de collision très réduit → au final **plus fiable**, même si plus lent · ✘ temps d'attente · ✘ trafic supplémentaire (RTS, CTS, ACK)
 - `[AUJOURD'HUI]` **tout le Wi‑Fi** (ton téléphone, ta box).
 
 **Schémas du cours :**
@@ -1117,6 +1205,8 @@ Dans l'air, on ne peut pas surveiller le support aussi bien qu'un câble → on 
 
 ![Cours ch.4 p.28 — CSMA/CA (RTS / CTS / ACK)](img/c4-28.jpg)
 
+![Cours ch.4 p.29 — CSMA/CA : avantages / inconvénients](img/c4-29.jpg)
+
 ### CSMA/CD (Collision Detection) — l'Ethernet historique
 
 1. La station **écoute** : si le support est libre, elle émet ; sinon elle attend un temps prédéterminé.
@@ -1124,8 +1214,10 @@ Dans l'air, on ne peut pas surveiller le support aussi bien qu'un câble → on 
 3. Pendant l'émission, chaque station vérifie que son signal n'est **pas modifié**. Si c'est le cas → les deux messages sont **détruits**.
 4. Chaque station attend un **temps aléatoire** avant de réémettre (pour ne pas recoller au même moment).
 
+L'idée : on **accepte** le risque de collision (un risque par câble partagé). Ce qu'on veut, c'est être **prévenu** quand il y en a une pour pouvoir **réagir** : message détruit → délai → renvoi.
+
 - ✔ Efficace quand le réseau est **peu utilisé** · ✘ lent quand le trafic est élevé · ✘ **pas de priorité possible**
-- `[HISTORIQUE]` Ethernet en bus et réseaux à **hub** (half duplex). Avec des switchs en full duplex, il n'y a plus de collision : CSMA/CD ne sert quasiment plus.
+- `[HISTORIQUE]` Ethernet en bus et réseaux à **hub** (half duplex). Obsolète, mais encore utile pour comprendre les vieilles technos Ethernet. Avec des switchs en full duplex, il n'y a plus de collision : CSMA/CD ne sert quasiment plus.
 
 **Schémas du cours :**
 
@@ -1152,15 +1244,264 @@ Dans l'air, on ne peut pas surveiller le support aussi bien qu'un câble → on 
 
 - **Hub** = support **partagé** → half duplex → **collisions possibles** (CSMA/CD nécessaire). Tous les ports du hub = **un seul domaine de collision**.
 - **Switch** = chaque port est son propre **domaine de collision**, avec un seul PC par port. En **full duplex**, les fils d'envoi et de réception sont **séparés** → **élimination totale des collisions** (chapitre 7).
+- Dans les **années 2000**, on passe du hub (half duplex) au **switch** (full duplex) : **1 domaine de collision par port**, et émission + réception **simultanées** grâce à des fils séparés (une paire pour émettre, une pour recevoir).
 - `[AUJOURD'HUI]` tout est full duplex (switchs). Le Wi‑Fi reste un support partagé (half duplex dans l'air → CSMA/CA).
 
-## 4.7 Questions d'examen probables (Ch.4, jusqu'ici)
+## 4.7 Supports de communication et débit
+
+### Câble coaxial
+
+But simple : **un seul fil au milieu** qui transmet l'information = **l'âme** du câble (fil de cuivre plutôt épais). Autour, de l'intérieur vers l'extérieur :
+
+```
+ ┌── gaine de protection (extérieur)
+ │ ┌── blindage : tresse métallique → capte les interférences
+ │ │ ┌── isolant électrique
+ │ │ │ ┌── ÂME : fil de cuivre central (transporte l'information)
+ ▼ ▼ ▼ ▼
+ ((( ● )))
+```
+
+- `[HISTORIQUE]` en LAN : Thicknet, Thinnet. `[AUJOURD'HUI]` **télédistribution** (câble TV / Internet de VOO, Telenet).
+
+**Schémas du cours :**
+
+![Cours ch.4 p.33 — Câble coaxial](img/c4-33.jpg)
+
+### Paire torsadée (twisted pair) : UTP, FTP, STP
+
+- **4 paires = 8 fils** de cuivre, **torsadés paire par paire** : cette astuce réduit les interférences → **rapport qualité/prix imbattable**.
+- ✔ Coût bas · ✘ **100 m max** entre 2 nœuds (sensible aux perturbations) · ✘ moins rapide que la fibre
+
+Les lettres **U / F / S** = le **type de blindage** :
+
+```
+ UTP  (Unshielded)  gaine ─┐   pas de blindage : seule la torsade protège
+                           (≈)(≈)(≈)(≈)
+ FTP  (Foiled)      gaine ─┐ ┌─ feuille d'aluminium autour de l'ensemble
+                           [(≈)(≈)(≈)(≈)]
+ STP  (Shielded)    gaine ─┐ ┌─ blindage métallique global + CHAQUE paire blindée
+                           [[≈][≈][≈][≈]]
+                 protection contre les interférences :  UTP  <  FTP  <  STP
+```
+
+| Version | Blindage | Usage |
+|---|---|---|
+| **UTP** (Unshielded) | aucun, seulement la torsade | maison, bureau |
+| **FTP** (Foiled) | une feuille d'aluminium autour des paires | un peu mieux, sans plus |
+| **STP** (Shielded) | blindage métallique (comme le coaxial) + chaque paire blindée | milieu industriel (moteurs, interférences) |
+
+- `[AUJOURD'HUI]` en entreprise on voit de plus en plus de câbles blindés (Cat 6a / Cat 7) ; l'UTP reste courant à la maison.
+
+**Schémas du cours :**
+
+![Cours ch.4 p.34 — Paire torsadée : avantages / inconvénients](img/c4-34.jpg)
+
+![Cours ch.4 p.35 — UTP / FTP / STP](img/c4-35.jpg)
+
+#### Catégories de câbles
+
+| Catégorie | Débit max | Fréquence max | Utilisation |
+|---|---|---|---|
+| 1 | — | — | téléphonie (pas de données) |
+| 2 | 4 Mbps | — | Token Ring 4 Mbps |
+| 3 | 10 Mbps | 16 MHz | Ethernet 10Base‑T |
+| 4 | 16 Mbps | 20 MHz | Token Ring 16 Mbps |
+| 5 | 100 Mbps | 100 MHz | Fast Ethernet 100Base‑TX |
+| **5e** | 1 Gbps | 100 MHz | Gigabit Ethernet (1000Base‑T) |
+| **6** | 1 Gbps | 250 MHz | Gigabit sur plus longue distance |
+| **6a** | 10 Gbps | 500 MHz | 10 Gigabit (10GBase‑T) |
+| 7 | 10 Gbps | 600 MHz | 10 Gigabit plus longue distance (blindé, connecteur GG45 / TERA / ARJ45) |
+
+- **Diaphonie** = une paire qui perturbe sa voisine. Cat 6 : un **séparateur** isole les 4 paires → moins de diaphonie, 2× plus de bande passante que la Cat 5. Cat 7 : entièrement blindé.
+- `[AUJOURD'HUI]` Cat 5e ou Cat 6 à la maison, Cat 6a en entreprise.
+
+**Schémas du cours :**
+
+![Cours ch.4 p.36 — Catégories de câbles](img/c4-36.jpg)
+
+![Cours ch.4 p.64 (annexe) — Diaphonie, Cat 5e → Cat 8](img/c4-64.jpg)
+
+![Cours ch.4 p.65 (annexe) — Câble Cat 7](img/c4-65.jpg)
+
+#### Connecteurs
+
+- **RJ45** : relie les **8 brins de cuivre** (4 paires) → réseau. **RJ11** : 2 paires max → téléphone.
+- Cat 7 : blindage épais, sertissage RJ45 classique difficile → connecteurs GG45, TERA, ARJ45.
+
+**Schémas du cours :**
+
+![Cours ch.4 p.37 — Connecteurs RJ11 / RJ45](img/c4-37.jpg)
+
+![Cours ch.4 p.38 — Connecteurs Cat 7 / 7A](img/c4-38.jpg)
+
+![Cours ch.4 p.39 — Sertissage d'un câble](img/c4-39.jpg)
+
+### Câble droit / câble croisé
+
+Chaque fil de cuivre a son rôle : **TX = transmission** (émettre), **RX = réception** (recevoir).
+
+```
+ CÂBLE DROIT  (même ordre aux 2 bouts)        CÂBLE CROISÉ  (TX et RX inversés : 1↔3, 2↔6)
+ PC  TX 1 ────────── 1 TX  switch              PC  TX 1 ──╲  ╱── 1 TX  PC
+     TX 2 ────────── 2 TX                          TX 2 ───╲╱─── 2 TX
+     RX 3 ────────── 3 RX                          RX 3 ───╱╲─── 3 RX
+     RX 6 ────────── 6 RX                          RX 6 ──╱  ╲── 6 RX
+ → entre couches DIFFÉRENTES                   → entre appareils de la MÊME couche
+   (PC ↔ switch, routeur ↔ switch)               (PC ↔ PC, switch ↔ switch, routeur ↔ routeur)
+```
+
+- **Le problème** : deux PC reliés en câble droit émettent tous les deux sur TX, et personne n'écoute sur RX → **conflit / collision**. Le câble croisé fait l'**inversion**.
+- **Astuce pour les reconnaître** (connecteur transparent) : on compare l'ordre des couleurs des fils aux deux bouts. **Même ordre → droit**, sinon → **croisé**.
+- **Auto MDI / MDI‑X** : aujourd'hui (le cours situe le changement vers 2010), les **cartes réseau** détectent le câble et **se synchronisent** seules sur TX/RX → peu importe droit ou croisé, ça marche. `[AUJOURD'HUI]` le câble croisé est **obsolète**, on utilise des câbles droits partout.
+- **PoE** (Power over Ethernet) : alimenter un appareil par le câble réseau. `[AUJOURD'HUI]` caméras IP, téléphones IP, points d'accès Wi‑Fi (ex. UniFi).
+
+**Schémas du cours :**
+
+![Cours ch.4 p.40 — Câble droit / croisé](img/c4-40.jpg)
+
+![Cours ch.4 p.41 — PC ↔ PC](img/c4-41.jpg)
+
+![Cours ch.4 p.42 — Switch ↔ PC](img/c4-42.jpg)
+
+![Cours ch.4 p.43 — Règle droit / croisé](img/c4-43.jpg)
+
+![Cours ch.4 p.44 — Auto MDI-X](img/c4-44.jpg)
+
+### Fibre optique ⚠️
+
+La **lumière** va plus vite que les électrons, avec beaucoup moins de pertes → **bande passante énorme**, et elle n'est (presque) **pas sujette aux interférences**.
+
+```
+ MULTIMODE (LED)                          MONOMODE (LASER)
+ ┌──────────────────────────┐             ┌──────────────────────────┐
+ │ ╲╱╲╱╲╱╲╱╲╱  plusieurs     │             │ ──────────── un seul      │
+ │ ╱╲╱╲╱╲╱╲╱╲  faisceaux     │             │              faisceau     │
+ └──────────────────────────┘             └──────────────────────────┘
+   cœur large, courtes distances             cœur fin, très longues distances
+   (bâtiment, campus)                        (km, WAN)
+```
+
+⚠️ **Avantages / inconvénients à connaître** :
+- ✔ bande passante très large → **backbones**
+- ✔ **insensible aux parasites** → on peut la tirer le long de lignes haute tension ou de caténaires
+- ✔ très longues distances (plusieurs km en WAN)
+- ✔ n'émet pas d'ondes captables → **sécurité maximale**
+- ✔ plus légère que le cuivre
+- ✘ installation délicate, surtout les **connecteurs**
+- ✘ coût et entretien élevés jusqu'au domicile (**FTTH**, Fiber To The Home)
+
+- Câble monofibre, duofibre ou multifibre ; beaucoup de connecteurs différents.
+- Routage optique : signal **Réamplifié, Remodelé, Resynchronisé (3R)**.
+- `[AUJOURD'HUI]` backbones, datacenters, et de plus en plus la fibre jusqu'à la maison.
+
+**Schémas du cours :**
+
+![Cours ch.4 p.45 — Fibre optique : multimode / monomode](img/c4-45.jpg)
+
+![Cours ch.4 p.46 — Câbles et connecteurs fibre](img/c4-46.jpg)
+
+![Cours ch.4 p.47 — Fibre : avantages / inconvénients](img/c4-47.jpg)
+
+![Cours ch.4 p.48 — Routage optique (3R)](img/c4-48.jpg)
+
+### CPL / PLC (courant porteur en ligne) ⚠️
+
+- Les données passent par le **circuit électrique** du bâtiment (même transformateur), vers toutes les prises.
+- On utilise **d'autres fréquences** (4–21 MHz) que le courant (50 Hz) → **pas d'interférence** entre les deux.
+- Débit jusqu'au Gbps selon la qualité du câblage, **200 m max**, perturbé par les alimentations à découpage (PC, TV, halogènes, néons).
+
+```
+ [box] ─RJ45─[adaptateur CPL]═══ câbles électriques des murs ═══[adaptateur CPL]─RJ45─[PC]
+                 (prise salon)                                       (prise chambre)
+```
+
+⚠️ **Avantages / inconvénients à connaître** :
+- ✔ **pratique et flexible** : une prise existante suffit → ajout rapide (réseaux temporaires, stands de foire)
+- ✔ mobilité, et mieux que le Wi‑Fi si : besoin de plus de débit, **obstacles** (murs), **sécurité** (les données ne sortent pas du bâtiment)
+- ✔ les boîtiers **chiffrent** les données : pas indéchiffrable, mais mieux que rien
+- ✘ un **adaptateur par machine** à acheter
+- ✘ qualité **dépendante du réseau électrique**
+
+- `[AUJOURD'HUI]` adaptateurs CPL (devolo, TP-Link) pour amener Internet dans une pièce loin de la box.
+
+**Schémas du cours :**
+
+![Cours ch.4 p.49 — CPL](img/c4-49.jpg)
+
+![Cours ch.4 p.50 — CPL dans les réseaux WAN](img/c4-50.jpg)
+
+![Cours ch.4 p.51 — CPL : avantages / inconvénients](img/c4-51.jpg)
+
+### Ondes électromagnétiques (wireless)
+
+- L'**air** est un support (topologie maillée). Une onde se propage à la vitesse de la lumière mais s'atténue.
+- La portée dépend de la puissance : WLAN à **100 mW → ~100 m sans obstacle**.
+
+**Schémas du cours :**
+
+![Cours ch.4 p.52 — Ondes électromagnétiques](img/c4-52.jpg)
+
+## 4.8 Ethernet (IEEE 802.3) : lire un nom ⚠️
+
+**Ethernet**, c'est une technologie qui définit la **trame Ethernet** (couche 2) mais aussi toute une **variété de câbles** (couche 1). L'histoire :
+1. d'abord le **coaxial en bus** : Thicknet (10Base5) puis Thinnet (10Base2) ;
+2. ensuite la **paire torsadée** avec RJ45 en **topologie étoile** (hub puis switch) ;
+3. puis des versions de plus en plus rapides, en cuivre et en fibre.
+
+### Décoder un nom : `100Base-TX`
+
+```
+    100      Base       -TX
+     │        │          └── support :  T  = paire torsadée (cuivre)    → 100 m max
+     │        │                         X  = détail de codage (pas à retenir)
+     │        │                         F  = fibre
+     │        │                         SX / LX = fibre, S = Short / L = Long wavelength
+     │        │                                    (type de lumière → courte / longue distance)
+     │        │                         5 / 2 = coaxial (~500 m / ~200 m)
+     │        └───────────── BASEband : un seul signal sur le support,
+     │                       pas de multiplexage en fréquence (pas plusieurs canaux), cf. 3.5
+     └────────────────────── débit en Mbit/s (10, 100, 1000 = 1G, 10G…)
+```
+
+| Version | Débit | Support | Distance max |
+|---|---|---|---|
+| 10Base5 (Thicknet) | 10 Mbps | gros coaxial + transceiver « vampire » (DB‑15) | 500 m |
+| 10Base2 (Thinnet) | 10 Mbps | coaxial fin + connecteurs **BNC** | ~200 m |
+| 10Base‑T | 10 Mbps | cuivre (paire torsadée) | **100 m** |
+| 100Base‑TX (Fast Ethernet, 802.3u) | 100 Mbps | cuivre | **100 m** |
+| 100Base‑FX | 100 Mbps | fibre multimode | ~1 km |
+| 1000Base‑T (Gigabit) | 1 Gbps | cuivre | **100 m** |
+| 1000Base‑SX / LX | 1 Gbps | fibre multimode / monomode | ~1 km / ~5 km |
+| 10GBase‑T / SX / LX / EX | 10 Gbps | cuivre / multi / mono / mono | 100 m → 50 km |
+
+**Règle d'or** : tout ce qui finit par **T** (cuivre) = **100 m**, quel que soit le débit. Les lettres **F, S, L, E** = **fibre** = distances en km.
+
+`[HISTORIQUE]` 10Base5 et 10Base2. `[AUJOURD'HUI]` 1000Base‑T (ton PC, ta box), 10G en entreprise et datacenter.
+
+**Schémas du cours :**
+
+![Cours ch.4 p.55 — Les versions d'Ethernet (802.3)](img/c4-55.jpg)
+
+![Cours ch.4 p.56 — Thicknet 10Base5](img/c4-56.jpg)
+
+![Cours ch.4 p.57 — Thinnet 10Base2](img/c4-57.jpg)
+
+![Cours ch.4 p.58 — Réseaux Ethernet (UTP + RJ45)](img/c4-58.jpg)
+
+![Cours ch.4 p.59 — Lien entre débit et distance max](img/c4-59.jpg)
+
+## 4.9 Questions d'examen probables (Ch.4)
 
 1. **Dessiner et comparer les topologies** (bus, anneau, étoile, maillée) avec 1 avantage + 1 inconvénient chacune.
 2. **Combien de câbles pour un full mesh de n machines ?** n × (n − 1) / 2.
-3. **CSMA/CA vs CSMA/CD** : CA = éviter (Wi‑Fi, RTS/CTS/ACK), CD = détecter puis réessayer après un temps aléatoire (Ethernet historique).
+3. ⚠️ **Avantages / inconvénients** de TDMA, jeton, CSMA/CA, CSMA/CD.
 4. **Pourquoi plus de collisions avec un switch ?** Chaque port = un domaine de collision + full duplex (fils séparés).
+5. **Câble droit ou croisé ?** Même couche → croisé ; couches différentes → droit (aujourd'hui Auto MDI‑X).
+6. ⚠️ **Avantages / inconvénients** de la fibre et du CPL.
+7. ⚠️ **Distance théorique max d'un 1000Base‑T(X) ?** **100 m** (cuivre), pas 1 000 m !
+8. ⚠️ **100Base‑LX : fibre ou cuivre ?** **Fibre** (L = longue longueur d'onde).
 
 ---
 
-*Suite du chapitre 4 (supports, câbles, fibre, normes IEEE 802) : à compléter.*
+*Suite du chapitre 4 (Token Ring / FDDI, Wi‑Fi 802.11) : à compléter.*
