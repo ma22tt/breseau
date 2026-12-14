@@ -6,14 +6,13 @@ ITSCM · 1er CYB · d'après le syllabus de M. Fenidek
 
 ## ⚠️ QUESTIONS POTENTIELLES À L'EXAMEN
 
-⚠️ = précisé dans le cours. Essaie de répondre de tête, puis ouvre le corrigé.
 
 ### Chapitre 1
 
-1. ⚠️ C'est quoi un **LAN** ? un **WAN** ? Donne un exemple de chaque. *(→ 1.2)*
-2. ⚠️ Différence entre **intranet**, **extranet** et **Internet** ? Remplis le tableau « En bref » (LAN / WAN / privé / public). *(→ 1.3)*
-3. ⚠️ **Classer des exemples** : on te donne une situation, tu dis LAN/MAN/WAN/PAN et intranet/extranet/Internet. *(→ 1.5, exercices)*
-4. ⚠️ C'est quoi un **VPN** ? À quoi ça sert ? *(→ 1.3 et 1.5)*
+1.  C'est quoi un **LAN** ? un **WAN** ? Donne un exemple de chaque. *(→ 1.2)*
+2.  Différence entre **intranet**, **extranet** et **Internet** ? Remplis le tableau « En bref » (LAN / WAN / privé / public). *(→ 1.3)*
+3. **Classer des exemples** : on te donne une situation, tu dis LAN/MAN/WAN/PAN et intranet/extranet/Internet. *(→ 1.5, exercices)*
+4. C'est quoi un **VPN** ? À quoi ça sert ? *(→ 1.3 et 1.5)*
 5. Deux avantages et deux inconvénients d'un réseau. *(→ 1.1)*
 
 <details><summary>Corrigé Ch.1</summary>
@@ -50,9 +49,9 @@ ITSCM · 1er CYB · d'après le syllabus de M. Fenidek
 
 ### Chapitre 3
 
-13. ⚠️ C'est quoi un **signal analogique** et un **signal numérique** ? Quelle **différence** entre les deux ? *(→ 3.3, 3.6)*
-14. ⚠️ C'est quoi le **multiplexage** ? Différence **TDM / FDM** ? *(→ 3.11)*
-15. ⚠️ **Manchester** : principe, pourquoi on l'utilise, et coder une suite de bits. *(→ 3.7)*
+13.  C'est quoi un **signal analogique** et un **signal numérique** ? Quelle **différence** entre les deux ? *(→ 3.3, 3.6)*
+14.  C'est quoi le **multiplexage** ? Différence **TDM / FDM** ? *(→ 3.11)*
+15.  **Manchester** : principe, pourquoi on l'utilise, et coder une suite de bits. *(→ 3.7)*
 16. Différence **baseband / broadband** ? *(→ 3.5)*
 17. Calcul de débit : exercice de la voix humaine. *(→ 3.10)*
 18. C'est quoi un **modem** ? *(→ 3.9 et 3.13)*
@@ -77,16 +76,16 @@ ITSCM · 1er CYB · d'après le syllabus de M. Fenidek
 21. Dessine et compare les topologies **bus, anneau, étoile, maillée** (1 avantage + 1 inconvénient). *(→ 4.4)*
 22. Combien de câbles pour un **full mesh** de n machines ? *(→ 4.4)*
 23. Topologie **physique** vs **logique** ? *(→ 4.3)*
-24. ⚠️ **TDMA, jeton, CSMA/CA, CSMA/CD** : principe + **avantages et inconvénients** de chacun. *(→ 4.5)*
+24.  **TDMA, jeton, CSMA/CA, CSMA/CD** : principe + **avantages et inconvénients** de chacun. *(→ 4.5)*
 25. **Simplex / half / full duplex** + pourquoi plus de collisions avec un switch ? *(→ 4.6)*
 26. Décris le **câble coaxial** (les 4 couches). *(→ 4.7)*
 27. **UTP / FTP / STP** : quelle différence ? *(→ 4.7)*
 28. Câble **droit ou croisé** ? Comment les reconnaître ? C'est quoi **Auto MDI‑X** ? *(→ 4.7)*
-29. ⚠️ **Fibre optique** : multimode vs monomode + **avantages et inconvénients**. *(→ 4.7)*
-30. ⚠️ **CPL** : principe + **avantages et inconvénients**. *(→ 4.7)*
-31. ⚠️ Décoder **100Base‑TX**. *(→ 4.8)*
-32. ⚠️ Quelle est la **distance théorique maximale** d'un **1000Base‑T(X)** ? *(→ 4.8)*
-33. ⚠️ **100Base‑LX** : fibre ou cuivre ? Et **1000Base‑SX** ? *(→ 4.8)*
+29.  **Fibre optique** : multimode vs monomode + **avantages et inconvénients**. *(→ 4.7)*
+30.  **CPL** : principe + **avantages et inconvénients**. *(→ 4.7)*
+31.  Décoder **100Base‑TX**. *(→ 4.8)*
+32. Quelle est la **distance théorique maximale** d'un **1000Base‑T(X)** ? *(→ 4.8)*
+33.  **100Base‑LX** : fibre ou cuivre ? Et **1000Base‑SX** ? *(→ 4.8)*
 
 <details><summary>Corrigé Ch.4</summary>
 
